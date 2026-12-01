@@ -79,7 +79,7 @@ internal sealed class UpgradeStringTable
     }
     int Read(int offset) => BinaryPrimitives.ReadInt32LittleEndian(raw.AsSpan(offset));
 
-    internal byte[] Rewrite(IReadOnlyDictionary<string, string> entries)
+    internal byte[] Rewrite(IReadOnlyDictionary<string, string> entries, bool allowHashOnlyAdditions = false)
     {
         if (entries.Count > 100_000) throw new InvalidDataException("Too many string-table entries.");
         var texts = new Dictionary<uint, string>(); var names = new Dictionary<uint, string>();
@@ -94,7 +94,7 @@ internal sealed class UpgradeStringTable
             string? oldName = null;
             bool hasStoredName = blocks.Count > 1 && blocks[1].Values.TryGetValue(id, out oldName);
             string name = hashed && hasStoredName ? oldName! : key;
-            bool existingHashOnly = hashed && blocks[0].Values.ContainsKey(id) && !hasStoredName;
+            bool existingHashOnly = hashed && !hasStoredName && (blocks[0].Values.ContainsKey(id) || allowHashOnlyAdditions);
             if (blocks.Count > 1 && hashed && !hasStoredName && !existingHashOnly)
                 throw new InvalidDataException("Use a key name for new entries in this table, rather than a hash: " + key);
             if (blocks.Count > 1 && blocks[1].Values.TryGetValue(id, out var existing) && existing != name)

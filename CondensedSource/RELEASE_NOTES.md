@@ -1,9 +1,10 @@
-# Forza Mod Tool 1.3.0.1
+# Forza Mod Tool v1.3.1.0
 
-- Fixed Reset fitment to stock removing factory upgrade options.
-- Restores factory fitment values and original part IDs from the matching embedded DB, including missing or edited rows.
-- Supports batch repair and added bodykits. Uses loaded values when no embedded baseline exists.
+- Updated the embedded FH6 stock database to build 2067582974, including all 705 models and names for the added cars.
+- Renamed Crypto's update merge action to **Merge updated** and added support for zipmanifest.xml, AnimResourceConfig.txt and native .str tables.
+- Two-file asset merges retain extra/custom entries and add new content. Manifest directory offsets, sizes and entry counts refresh automatically from the clean update; custom text/settings have shared-value choices. An old clean reference is optional.
+- Refreshed Profile Editor definitions from the December update: Playlist Series 1–9, clothes, horns, emotes, badges and Collection Journal entries. Updated series badge date windows and live Journal reward lookup.
 
-Back up your DB. Before installing, return cars using custom fitment parts to native parts.
+Extract the whole app ZIP and run **FH6ModStudio.exe**. Back up game files and saves before installing edits. The EXE is protected; the ZIP has no password.
 
-Extract the full app ZIP and run FH6ModStudio.exe.
+Manifest, animation config and native string-table update merging is optional, for users with modified MediaPC overrides.

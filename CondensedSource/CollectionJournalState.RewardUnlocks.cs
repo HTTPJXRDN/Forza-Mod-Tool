@@ -28,7 +28,7 @@ public static partial class CollectionJournalState
     {
         using var catalogScope = ProfileGameData.Use(container);
         reason = "";
-        var links = ids.Select(id => JournalRewardUnlockCatalog.ByItem.GetValueOrDefault((kind, id))).Where(r => r != null).ToArray();
+        var links = ids.Select(id => ActiveRewards.GetValueOrDefault((kind, id))).Where(r => r != null).ToArray();
         if (links.Length == 0) return true;
         if (!TryState(container, out var state, out reason) || !TryStateTotals(container!, state!, out var totals, out reason)) return false;
         foreach (var link in links)
@@ -47,7 +47,7 @@ public static partial class CollectionJournalState
         if (selected == null || selected.Count == 0 || selected.Any(id => kind == JournalRewardKind.Horn
                 ? !CarHornUnlockState.AllHorns.Any(h => h.Id == id) : !ForzaLinkPhraseUnlockState.AllRewardPhrases.Any(p => p.Id == id)))
         { reason = "Select recognized horns or reward phrases; nothing was changed."; return false; }
-        var links = selected.Select(id => JournalRewardUnlockCatalog.ByItem.GetValueOrDefault((kind, id))).Where(r => r != null).ToArray();
+        var links = selected.Select(id => ActiveRewards.GetValueOrDefault((kind, id))).Where(r => r != null).ToArray();
         var goals = links.GroupBy(r => r!.Category).ToDictionary(g => g.Key, g => g.Max(r => r!.Required));
         Plan? journal = null;
         if (goals.Count > 0)

@@ -1,3 +1,10 @@
+# Forza Mod Tool v1.3.1.0
+
+- Updated the embedded FH6 stock database to build 2067582974, including all 705 models and names for the added cars.
+- Renamed Crypto's update merge action to **Merge updated** and added support for zipmanifest.xml, AnimResourceConfig.txt and native .str tables.
+- Two-file asset merges retain extra/custom entries and add new content. Manifest directory offsets, sizes and entry counts refresh automatically from the clean update; custom text/settings have shared-value choices. An old clean reference is optional.
+- Refreshed Profile Editor definitions from the December update: Playlist Series 1–9, clothes, horns, emotes, badges and Collection Journal entries. Updated series badge date windows and live Journal reward lookup.
+
 # Forza Mod Tool v1.3.0.7
 
 - Fixed Shuto Charge and Edo Circuit showing as read-only in the FH6 Collection Journal.

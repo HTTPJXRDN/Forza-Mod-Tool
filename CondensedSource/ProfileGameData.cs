@@ -43,9 +43,9 @@ public static class ProfileGameData
     sealed class Scope(Action close) : IDisposable { public void Dispose() => close(); }
     internal static void Copy(ProfileContainer original, ProfileContainer next) { if (For(original) is { } snapshot) { Bindings.Remove(next); Bindings.Add(next, snapshot); } }
     public static Status GetStatus(ProfileContainer? container) => For(container) is { } data
-        ? new(true, data.Path, $"Installed game data: {data.Clothing.Length} clothes · {data.Horns.Length} horns · {data.Emotes.Length} emotes · {data.Phrases.Length} phrases · {data.Badges.Length} badges · {data.Journal?.Challenges.Length ?? 0} Journal definitions."
+        ? new(true, data.Path, $"Installed game data: {data.Clothing.Length} clothes · {data.Horns.Length} horns · {data.Emotes.Length} emotes · {data.Phrases.Length} phrases · {data.Badges.Length} badges · {data.Journal?.Challenges.Length ?? 0} Journal definitions · {data.Playlists.Length} Playlist series."
             + (data.Warnings.Length == 0 ? "" : " Some new definition types are read-only; compatibility details are in the log."))
-        : new(false, "Built-in reference", "Built-in definitions. Select ObjectModelGame.zip to detect newer game content. Unknown save entries remain read-only.");
+        : new(false, "Built-in reference", "Built-in definitions updated 2026-12-01, including Playlist Series 1–9. Select ObjectModelGame.zip to detect newer game content. Unknown save entries remain read-only.");
 
     public static Status AttachAutomatically(ProfileContainer container)
     {

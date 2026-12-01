@@ -50,8 +50,8 @@ Version **1.3.0** adds FH2/FH5 support, FH2 save editing, mm-per-side track widt
 - Selectively merge `.slt` or SQLite databases, including mixed-format inputs.
 - Select exactly which donor database tables and rows are merged into the staged database.
 - Export one car or a Ctrl/Shift-selected car pack into one related-row donor DB. Import normally or use **Drop & rebuild** to replace the donor cars' existing mods.
-- Keep the receiving GameDB's version metadata unchanged during normal merges/imports; only **Merge updated DB** advances it.
-- Carry additions, edits and deliberate deletions onto a clean updated database through **Merge updated DB**, using a version-matched clean baseline.
+- Keep the receiving GameDB's version metadata unchanged during normal merges/imports; only **Merge updated** advances it.
+- Carry additions, edits and deliberate deletions onto a clean updated database through **Merge updated**, using a version-matched clean baseline.
 - Edit car availability, prices, engines, motors, fitment, wheelbase, drivetrains, tires, suspension, handling, and per-engine power settings.
 - Batch-edit multiple cars with append-only, duplicate-safe upgrade creation.
 - Compare a loaded database against an embedded stock reference, filter modified cars, and restore individual cars.
@@ -85,7 +85,7 @@ The release executable supports Windows 10/11 x64 and does not require a separat
 | FH6 | SLT decrypt/re-encrypt and direct Car Editor loading | Profile Editor, Garage Viewer and Save Swap |
 | FM8 | Decrypt to SQLite before Car Editor/DB Browser; re-encrypt afterward | No save editing |
 
-The game is detected from the file. Normal merge, Merge updated DB, car export/import and body-kit import support all four games, using same-game inputs. FH2 SLTs stay plain. FH5/FH6/FM8 encrypted exports need the matching original template. Stock comparison, names and restore use a same-game, same-build embedded reference; FM8 has no embedded stock reference.
+The game is detected from the file. Normal merge, Merge updated, car export/import and body-kit import support all four games, using same-game inputs. FH2 SLTs stay plain. FH5/FH6/FM8 encrypted exports need the matching original template. Stock comparison, names and restore use a same-game, same-build embedded reference; FM8 has no embedded stock reference.
 
 The **?** button opens a short, non-blocking guide. Edit its `Help/*.txt` file beside the EXE and reopen the guide to reload the text. The app's support and Discord links are beside the version number.
 
@@ -285,7 +285,7 @@ Choose option → Apply if required → Export SLT → Install the new SLT
 | Merge database | base `.slt` or `.sqlite` | new `.slt` or `.sqlite` matching the base |
 | Export car-related DB | modified `.slt` or `.sqlite` | selected car's merge-only `.sqlite` |
 | Import car DB | receiving `.slt` or `.sqlite` + car donor | new `.carmerge.<car-id>.<timestamp>.slt` or `.sqlite` |
-| Merge updated DB | clean update + old modded DB | new `.updatedmerge.<timestamp>.slt` or `.sqlite` |
+| Merge updated | clean update + old modded DB | new `.updatedmerge.<timestamp>.slt` or `.sqlite` |
 | Build save swap | target `C_ProfileData` | `C_ProfileData.swapped` |
 | Edit garage | `C_ProfileData` | `C_ProfileData.garage-edited` |
 | Decrypt FH6 profile | `C_ProfileData` | `C_ProfileData.decrypted` |
@@ -403,9 +403,9 @@ Use this to carry your current mods into a newer GameDB without losing the updat
 
 - Open **Crypto**. Drag the **new clean** `<FH6>\media\stripped\gamedbRC.slt` into the **top** drop zone.
 - Drag your **current modded** `<FH6>\MediaPC\stripped\gamedbRC.slt` into the lower **Optional** drop zone.
-- Click **Merge updated DB**, not the general **Merge** button.
+- Click **Merge updated**, not the general **Merge** button.
 
-![Step 1: new clean GameDB on top, current modded GameDB below, then Merge updated DB](../Screenshots/merge-updated-db-step-1.png)
+![Step 1: new clean GameDB on top, current modded GameDB below, then Merge updated](../Screenshots/merge-updated-db-step-1.png)
 
 #### Step 2: create the updated database
 
@@ -797,7 +797,8 @@ Overview shows the supported values found in your save:
 - Current Season Progress points and a Playlist History summary.
 - Playlist reward level, last checkpoint, and claimed-reward count.
 - **Complete playlist:** select a series to complete its seasons and activities and update Playlist History points. Missing progress is added from matching game data; rewards stay unclaimed.
-- If completion is unavailable, **Choose game data…** beside the Playlist controls opens your FH6 `media\ObjectModelGame.zip`. Its location is remembered for future loads.
+- Series 1–9 and the current item/Journal catalogs are bundled from the 2026-12-01 game data. A Series without a saved version cache stays read-only until the updated game initializes it. Open Playlist, let the game save, close it and reload the save.
+- **Choose game data…** beside the Playlist controls loads your FH6 `media\ObjectModelGame.zip` for future definitions. Its location is remembered for future loads.
 - Horizon Collection and world-progress summaries; supported totals follow Journal completion.
 - Character items owned, barn-find totals, car-experience unlocks, and festival-site status.
 
@@ -1116,11 +1117,23 @@ The staged database remains the base, and neither source file is overwritten. Wh
 
 ### Merge an updated game database with your old modded database
 
-This is a **separate** Crypto action; the general **Merge** picker and **Import car DB** keep their existing row-selection behavior and do not infer deletions. Put the clean GameDB from the new game update (`.slt` or `.sqlite`) in the **top** Crypto drop area. Put your **old modded full GameDB** in the smaller **lower merge** area, then click **Merge updated DB**. Review the matched baseline stamp and addition/edit/deletion counts, then confirm. The result is a new file in the top input's format; all sources and the clean reference stay untouched.
+This is a **separate** Crypto action; the general **Merge** picker and **Import car DB** keep their existing row-selection behavior and do not infer deletions. Put the clean GameDB from the new game update (`.slt` or `.sqlite`) in the **top** Crypto drop area. Put your **old modded full GameDB** in the smaller **lower merge** area, then click **Merge updated**. Review the matched baseline stamp and addition/edit/deletion counts, then confirm. The result is a new file in the top input's format; all sources and the clean reference stay untouched.
 
 This is a **three-way comparison**: old clean baseline, old modded DB, new clean update. A baseline key missing from the modded DB is a deliberate deletion and is removed from the output, including engine/motor upgrade rows deleted for ICE/EV conversions. Rows added only by the official update are not mistaken for deletions. For keyed existing rows, only fields differing from the old baseline are copied, preserving official edits to untouched fields. User changes win when both sides edit the same field. A user-edited key removed by the official update is restored from the donor; review such conflicts before using the result. If both the mod and the update added the same key, the updated game row wins. The preview lists tables where values conflicted. The new update's `VersionInfo` stays unchanged.
 
 Tables without keys, including car-part positions, use exact row content and multiplicity rather than trusting row IDs. Their old deleted content is removed and newly added content is copied. If the update independently changed the same keyless row, its new variant may remain alongside the modded variant; review the listed tables. Unchanged baseline tables absent from the new update are skipped and reported. Edited missing tables, incompatible column/key schemas and known sparse car exports stop the update merge for review. The FH6 water/methanol add-on carries over its upgrade table and both related columns. New donor-only tables are supported; dropping an entire baseline table is not applied automatically. Structural/FK checks are safeguards, not a guarantee of in-game compatibility.
+
+### Merge updated assets
+
+**Optional, only for users with modified MediaPC overrides:** **Merge updated** also supports FH6 `zipmanifest.xml`, `cars\AnimResourceConfig.txt` and native `.str` string tables. Update your overrides separately after merging a GameDB; the DB action does not alter them. Original game files are updated by the game normally.
+
+1. Put the clean updated file from `media` in Crypto's top drop zone and your modded override in the lower zone.
+2. Click **Merge updated**. For `.str`, extract the native table from the appropriate language ZIP first; both inputs must have matching table names and versions, and you should use the same language.
+3. Custom additions are carried over. Review shared differences: **Keep modded** selects the modded value; unchecked rows use the update. Ctrl+A and **Keep modded for selected** / **Use updated for selected** apply a choice to multiple rows. Hover a value to read it in full.
+4. Optionally select **Old clean reference (optional)…** and provide the unmodified old version of this same asset. That enables a three-way comparison: unchanged old values retain the update, existing mod edits and unchanged-row deletions are carried over, and conflicting edits are shown for review. Independently added shared keys default to the update. Without this reference, deletions cannot be distinguished from new update content, so they are not inferred.
+5. Click **Create merged file**. The output is a separate `.updatedmerge.<timestamp>.xml`, `.txt` or `.str`. Its encoding and encryption follow the top file. Back up your override and install a copy under its original name.
+
+Manifests match normalized Zip paths. For shared paths, `dirstart`, `dirsize` and `direntries` always come together from the new clean manifest, including when you keep modded settings or supply an old clean reference. This refreshes stale metadata for updated stock archives. Custom priorities and other settings remain reviewable separately. Extra old entries are retained in the normal two-file merge, and custom ZIP files are not altered. Animation configs match dictionary type and normalized path. Native string tables match key hashes, preserve updated entries and copy custom text/key records directly. Duplicate or incompatible entries stop the merge for review. Every output is parsed again and checked against the selected result before it is finalized.
 
 ## Video guide
 

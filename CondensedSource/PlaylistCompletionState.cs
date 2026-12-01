@@ -20,7 +20,7 @@ public static partial class PlaylistPointsState
         if (!TryRecord(container, out var record) || !TryParse(record!.Payload, out var state, out reason)) return false;
         if (!TryActivities(record.Payload, state!, out var activities))
         { reason = "Playlist activity layout is not recognized; saved progress stays unchanged."; return false; }
-        var definitions = ProfileGameData.For(container)?.Playlists ?? Array.Empty<PlaylistActivityCatalog.Series>();
+        var definitions = ProfileGameData.For(container)?.Playlists ?? PlaylistActivityCatalog.Reference;
         playlists = definitions.Select(d => d.Id).Concat(activities!.Maxima.Keys).Concat(state!.Series.Keys).Where(id => id != 0).Distinct()
             .OrderDescending().Select(id =>
             {
@@ -47,7 +47,7 @@ public static partial class PlaylistPointsState
         if (!TryRecord(container, out var original) || !TryParse(original!.Payload, out var state, out reason)) return false;
         if (!TryActivities(original.Payload, state!, out var activityState))
         { reason = "Playlist activity layout is not recognized; nothing was changed."; return false; }
-        var definition = ProfileGameData.For(container)?.Playlists.SingleOrDefault(d => d.Id == series);
+        var definition = (ProfileGameData.For(container)?.Playlists ?? PlaylistActivityCatalog.Reference).SingleOrDefault(d => d.Id == series);
         if (!CanComplete(state!, activityState!, definition, series, out reason)) return false;
         if (!TryHistoryTotal(container!, out var historyNode, out int oldHistory))
         { reason = "Playlist History points are not safely recognized; nothing was changed."; return false; }

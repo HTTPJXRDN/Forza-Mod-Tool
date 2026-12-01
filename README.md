@@ -1,4 +1,4 @@
-# Forza Mod Tool — 1.3.0.7
+# Forza Mod Tool — 1.3.1.0
 
 Edit supported files from **FH2, FH5, FH6 and Forza Motorsport (FM8)**. Profile Editor and Garage Viewer support FH6 and FH2/Azimuth saves. Save Swap is FH6-only; FH5 saves can be decrypted in Crypto.
 
@@ -9,7 +9,7 @@ Edit supported files from **FH2, FH5, FH6 and Forza Motorsport (FM8)**. Profile 
 | FH6 | Open SLT directly, or decrypt to SQLite | Yes | Yes |
 | FM8 | Decrypt in Crypto, edit SQLite, then re-encrypt | No | No |
 
-**New in 1.3.0:** FH2/FH5 support, FH2 save editing, track widths and size labels in mm per side, stock engine names, car buckets, expanded stock restore, stock thumbnails, a DB Browser scratch pad and editable **?** help. See [CHANGELOG.md](CHANGELOG.md) for the full list.
+**New in 1.3.1.0:** the latest 705-car FH6 stock database, refreshed Profile Editor content and optional update merging for modified manifests, animation configs and native string tables. See [CHANGELOG.md](CHANGELOG.md) for the full list.
 
 ## Table of contents
 
@@ -26,7 +26,7 @@ Edit supported files from **FH2, FH5, FH6 and Forza Motorsport (FM8)**. Profile 
   - [Animation Swap](#animation-swap-change-animations)
   - [Save Swap](#save-swap-use-another-saves-progress)
   - [Crypto](#crypto-convert-or-merge-files)
-  - [Merge an updated DB with your modded DB](#merge-updated-db-keep-your-mods-after-a-game-update)
+  - [Merge an updated DB with your modded DB](#merge-updated-keep-your-mods-after-a-game-update)
   - [DB Browser](#db-browser-manual-database-editing)
 - [Install an edited save](#install-an-edited-save)
 - [Motorsport differences](#motorsport-the-important-differences)
@@ -93,7 +93,7 @@ Use the active file named exactly **C_ProfileData**, not `C_ProfileData_SCopy`, 
 
 Click **FH2 save…** in Profile Editor or Garage Viewer. Choose a revision, its `data` folder, or the `revisions` folder to load the latest revision. Back up the entire `User_<account>` folder first. This supports Azimuth revision saves, not Xbox 360/STFS containers.
 
-Keep the existing numbered folders inside `revisions`; their numbers change as the game saves. Install the same exported save contents in both folders. See [FH2 save editing in the advanced guide](CondensedSource/docs/ADVANCED_GUIDE.md#profile-and-garage).
+Keep the existing numbered folders inside `revisions`; their numbers change as the game saves. Install the same exported save contents in both folders. See [FH2 save editing in the advanced guide](docs/ADVANCED_GUIDE.md#profile-and-garage).
 
 ## Choose a tab
 
@@ -147,15 +147,15 @@ Test with a fresh Autoshow copy of the edited car. An old garage instance can re
 
 Driver XP retention was tested after earning XP and restarting. Online XP editing shows its own level and linked Driver XP previews; Online XP persistence remains unconfirmed. **Complete playlist** completes the selected series, its seasons and activities, and updates Playlist History points while leaving rewards unclaimed. Older series can be completed even without saved progress, using matching game data.
 
-If Playlist completion is unavailable, click **Choose game data…** beside it and select `<FH6>\media\ObjectModelGame.zip`. The tool remembers this location.
+If Playlist completion is unavailable, click **Choose game data…** beside it and select `<FH6>\media\ObjectModelGame.zip`. The tool remembers this location. Series 1–9 and the current wardrobe, horns, emotes, badges and Journal definitions are bundled from the 2026-12-01 game data. A series without a saved version cache must first be initialized by opening Playlist in the updated game and letting it save.
 
-Journal completion also updates supported race, PR stunt, job and world progress. Better personal bests are kept. Linked horns and phrases complete their required Journal progress. To discover regions, complete all ten region rows together. The [Collection Journal guide](CondensedSource/docs/ADVANCED_GUIDE.md#collection-journal) covers result values and limits.
+Journal completion also updates supported race, PR stunt, job and world progress. Better personal bests are kept. Linked horns and phrases complete their required Journal progress. To discover regions, complete all ten region rows together. The [Collection Journal guide](docs/ADVANCED_GUIDE.md#collection-journal) covers result values and limits.
 
 Badge earned dates use **UTC**. Preserve real dates, follow the displayed playlist window, and check the actual availability before entering a date for an unverified series.
 
 Missing or changed definitions stay read-only. Unlocks do not grant DLC licenses; Journal entries do not add actual cars, photos or online results.
 
-See the [Profile Editor screenshots and detailed help](CondensedSource/docs/ADVANCED_GUIDE.md#section-5-profile-editor) in the advanced guide.
+See the [Profile Editor screenshots and detailed help](docs/ADVANCED_GUIDE.md#section-5-profile-editor) in the advanced guide.
 
 ### Garage Viewer: manage owned cars
 
@@ -175,7 +175,7 @@ Load an Azimuth revision using **FH2 save…** in Profile Editor or Garage Viewe
 - **Garage Viewer:** add, duplicate or remove supported cars and edit owner/distance/top speed. Original Owner supports batches; distance and top speed are single-car edits.
 - **Export save:** writes a complete revision. Close FH2 and Azimuth and back up the entire `User_<account>` save folder. Copy the same exported `commit` and entire `data` folder into **both folders inside `revisions`**, replacing their contents. Keep both existing folder names. Replacing only one can stop the edited save loading.
 
-See the [FH2 save guide](CondensedSource/docs/FH2-SAVES.md) for installation and supported fields. FH2/FH5 save swapping is unavailable.
+See the [FH2 save guide](docs/FH2-SAVES.md) for installation and supported fields. FH2/FH5 save swapping is unavailable.
 
 ### Animation Swap: change animations
 
@@ -183,7 +183,7 @@ See the [FH2 save guide](CondensedSource/docs/FH2-SAVES.md) for installation and
 2. Choose the donor and front/rear door channels, then apply the swap. Other channels and endpoint adjustments are advanced options.
 3. Use **Save As** to write a new file. Keep the input untouched.
 
-For FH6 car-ZIP overrides, use `<FH6>\MediaPC\Cars\` with the original car ZIP's filename; keep the original under `media\Cars` untouched. A raw CLIPD is not a complete installable car ZIP. See the [detailed guide](CondensedSource/docs/ADVANCED_GUIDE.md#section-3-animation-swap) for raw-file and stance workflows.
+For FH6 car-ZIP overrides, use `<FH6>\MediaPC\Cars\` with the original car ZIP's filename; keep the original under `media\Cars` untouched. A raw CLIPD is not a complete installable car ZIP. See the [detailed guide](docs/ADVANCED_GUIDE.md#section-3-animation-swap) for raw-file and stance workflows.
 
 ### Save Swap: use another save's progress
 
@@ -202,23 +202,33 @@ Do not reverse donor and target. Save Swap does not grant DLC ownership or guara
 - **ZIP rebuild:** only use supported round-trip workspaces. Keep their original/template metadata; do not add/remove entries. Track/CMS extractions are not normal rebuildable ZIPs.
 - **Share cars:** put a full modified GameDB in the top area → **Export Car Related DB** → select cars. To import, put the receiving full GameDB on top, the car donor in the lower merge area, then **Import car DB**. A car donor is not a complete GameDB to install.
 - **Profile saves:** Decrypt writes the complete `.decrypted` profile, without extracting a SQLite file. FH6 can re-encrypt it with its original profile template. FH5 is decrypt-only; viewing, editing and Save Swap are disabled.
-- **After a game update:** use **Merge updated DB** to keep your mods with the new game content. Follow the steps below.
+- **After a game update:** use **Merge updated** to keep your mods with the new game content. Follow the steps below.
 
-Leave **Drop & rebuild** off unless you intend to replace the donor cars' existing mods. General table/row merging is advanced; follow the [detailed merge guide](CondensedSource/docs/ADVANCED_GUIDE.md#merge-another-database).
+Leave **Drop & rebuild** off unless you intend to replace the donor cars' existing mods. General table/row merging is advanced; follow the [detailed merge guide](docs/ADVANCED_GUIDE.md#merge-another-database).
 
-### Merge updated DB: keep your mods after a game update
+### Merge updated: keep your mods after a game update
 
-**The merge updates the DB only.** Refresh any `stringtables`, `zipmanifest.xml` and `cars\AnimResourceConfig.txt` overrides in `MediaPC` using the new game files, keeping your custom entries. Older overrides can hide new car names, thumbnails and other content.
+**Optional, for modified overrides:** if you have your own `zipmanifest.xml`, `cars\AnimResourceConfig.txt` or native `.str` string tables in `MediaPC`, use **Merge updated** on each override with its matching new clean file from `media`. Older overrides can hide new car names, thumbnails and other content. Original game files are updated by the game normally.
 
 Close the game and back up your modded GameDB first.
 
-1. In **Crypto**, drop the **new clean** `<FH6>\media\stripped\gamedbRC.slt` into the **top** drop zone. Drop your **current modded** `<FH6>\MediaPC\stripped\gamedbRC.slt` into the lower **Optional** drop zone. Click **Merge updated DB**.
+1. In **Crypto**, drop the **new clean** `<FH6>\media\stripped\gamedbRC.slt` into the **top** drop zone. Drop your **current modded** `<FH6>\MediaPC\stripped\gamedbRC.slt` into the lower **Optional** drop zone. Click **Merge updated**.
 2. Review the preview, then click **Create updated DB**. If asked for a clean reference, use an untouched full GameDB from the **same old version as your modded DB**.
 3. In `MediaPC\stripped`, rename your old modded file to `gamedbRC.slt.bak` (keep any existing backup; use a different backup name if needed). Copy the new `.updatedmerge.<timestamp>.slt` from the output folder into `MediaPC\stripped` and rename that copy to **gamedbRC.slt**. Launch the game and check your mods and the new content.
 
 The same merge actions support FH2, FH5, FH6 and FM8 DBs; use two DBs from the same game. Unchanged old tables absent from an update are skipped and reported; edited missing tables or incompatible layouts still stop the update merge.
 
-The result saves beside the top input unless you choose an **Output folder**. Do not replace the clean original in `media\stripped`. See the [three-step guide with photos](CondensedSource/docs/ADVANCED_GUIDE.md#merge-after-a-game-update) for examples.
+The result saves beside the top input unless you choose an **Output folder**. Do not replace the clean original in `media\stripped`. See the [three-step guide with photos](docs/ADVANCED_GUIDE.md#merge-after-a-game-update) for examples.
+
+### Merge updated assets
+
+**Optional: only needed if you use modified MediaPC overrides** for `zipmanifest.xml`, `cars\AnimResourceConfig.txt` or native `.str` string tables.
+
+Put the clean updated `zipmanifest.xml`, `AnimResourceConfig.txt` or native `.str` on top, with your modded copy below, then click **Merge updated**. For string tables, extract the native `.str` from the game's language ZIP first and use the same table and language for both inputs. No JSON conversion is needed.
+
+Custom additions and extra old entries are retained. ZIP directory offsets, sizes and entry counts are refreshed automatically from the new clean manifest. Shared text/settings differences default to the updated value; check **Keep modded** for the values you want to carry over. If you have the old clean version, **Old clean reference (optional)…** identifies your existing edits and deliberate deletions automatically. Review conflicts, then **Create merged file**.
+
+The new file keeps the top input's format and encryption. Back up your override and install a copy under its original filename. See the [asset merge guide](docs/ADVANCED_GUIDE.md#merge-updated-assets) for details.
 
 ### DB Browser: manual database editing
 
@@ -232,7 +242,7 @@ For FH5/FH6/FM8, an exported `.sqlite` must be re-encrypted before installation.
 
 ## Install an edited save
 
-For FH2/Azimuth, back up first, then install the same exported `commit` and whole `data` folder in **both revision folders**, keeping their existing names. See [FH2 save editing in the advanced guide](CondensedSource/docs/ADVANCED_GUIDE.md#profile-and-garage). The following instructions are for FH6.
+For FH2/Azimuth, back up first, then install the same exported `commit` and whole `data` folder in **both revision folders**, keeping their existing names. See [FH2 save editing in the advanced guide](docs/ADVANCED_GUIDE.md#profile-and-garage). The following instructions are for FH6.
 
 With the game closed, back up the whole active save folder. Copy your **encrypted** exported/swapped profile into that folder and name the copy exactly **C_ProfileData**. Keep the backup untouched.
 
@@ -244,7 +254,7 @@ Decrypt the supported `gamedb.slt` in **Crypto**, edit the SQLite in **Car Edito
 
 FM has **no MediaPC override folder**. Back up `media\base\gamedb.slt` before replacing it with the re-encrypted DB. Put other finished encrypted files/rebuilt ZIPs at their original paths under `<FM>\Content\media\`, with its original filename and subfolder. Do not install decrypted SQLite.
 
-FH2 save editing/export and supported FM8 LZX camera/car ZIP operations need **[x64 xcompress64.dll](https://github.com/D3FEKT/ForzaTechStudio/blob/Main/ForzaTechStudio/Native/xcompress64.dll)** beside the app EXE. Click **Download raw file** on GitHub, put it beside `FH6ModStudio.exe`, then restart the tool. It is not included in the release. See [setup instructions](CondensedSource/NATIVE_RUNTIME.md). Track archives are extract-only. Profile/garage/save swapping are not supported for FM.
+FH2 save editing/export and supported FM8 LZX camera/car ZIP operations need **[x64 xcompress64.dll](https://github.com/D3FEKT/ForzaTechStudio/blob/Main/ForzaTechStudio/Native/xcompress64.dll)** beside the app EXE. Click **Download raw file** on GitHub, put it beside `FH6ModStudio.exe`, then restart the tool. It is not included in the release. See [setup instructions](NATIVE_RUNTIME.md). Track archives are extract-only. Profile/garage/save swapping are not supported for FM.
 
 ## If something goes wrong
 
@@ -255,7 +265,7 @@ FH2 save editing/export and supported FM8 LZX camera/car ZIP operations need **[
 
 Known limits: Online XP persistence is unconfirmed. The reported Car Collection display of **4,500 / 4,480** is unresolved. Extreme power/handling edits can raise PI, including X999.
 
-More help: [detailed guide](CondensedSource/docs/ADVANCED_GUIDE.md) · [changelog](CHANGELOG.md).
+More help: [detailed guide](docs/ADVANCED_GUIDE.md) · [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

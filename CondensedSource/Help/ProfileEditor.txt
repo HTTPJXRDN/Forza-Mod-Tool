@@ -7,8 +7,8 @@ FH6
 2. Change values in Overview, then Apply. XP shows a level preview.
 3. Export save writes C_ProfileData.edited. Install an encrypted copy as C_ProfileData.
 
-- Playlist: choose one, then Complete playlist. Missing progress is added and point totals are synced; rewards stay unclaimed. If unavailable, Choose game data and select FH6's media\ObjectModelGame.zip.
-- New Series stay read-only until the game has initialized them. Choose game data also loads new Journal and unlock definitions.
+- Playlist: choose one, then Complete playlist. Series 1–9 are bundled from the 2026-12-01 game data. Missing progress is added and point totals are synced; rewards stay unclaimed.
+- A Series without a saved version cache stays read-only: open Playlist in the updated game, let it save, then reload the save. Choose game data can load FH6's media\ObjectModelGame.zip for future definitions, including new Journal and unlock items.
 - Unlocks: search, select items, then Unlock selected. Ctrl+A selects the visible list. Badge dates use UTC.
 - Roads: Discover all roads fills the map.
 - Collection Journal: select rows, then Complete selected challenges. The tickboxes show status.

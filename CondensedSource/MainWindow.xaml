@@ -725,17 +725,17 @@
                 </Viewbox>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                     <TextBlock TextWrapping="Wrap" FontSize="14">
-                        <Run Text="Optional:" Foreground="{StaticResource Pink}" FontWeight="SemiBold"/><Run Text="  drop another modded or updated .slt / .sqlite here" Foreground="{StaticResource Dim}"/>
+                        <Run Text="Optional:" Foreground="{StaticResource Pink}" FontWeight="SemiBold"/><Run Text="  drop a donor DB or your modded asset here" Foreground="{StaticResource Dim}"/>
                     </TextBlock>
                     <TextBlock x:Name="MergeStagedText" Visibility="Collapsed" Foreground="{StaticResource Pink}"
                                FontSize="12.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
-                    <TextBlock Text="For Merge updated DB: clean update on top, old modded DB here."
+                    <TextBlock Text="For Merge updated: clean updated file on top, old modded file here."
                                Foreground="{StaticResource Dim}" FontSize="12.5" Margin="0,6,0,0"/>
                 </StackPanel>
                 <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="12,0,0,0">
                     <Button x:Name="MergeBtn" Content="Merge" Style="{StaticResource PinkButton}" MinWidth="145"
                             Click="Merge_Click"/>
-                    <Button x:Name="UpdateMergeBtn" Content="Merge updated DB" Style="{StaticResource PinkButton}" MinWidth="145"
+                    <Button x:Name="UpdateMergeBtn" Content="Merge updated" Style="{StaticResource PinkButton}" MinWidth="145"
                             Margin="0,7,0,0" Click="UpdateMerge_Click"/>
                     <Button x:Name="CarRelatedImportBtn" Content="Import car DB" Style="{StaticResource PinkButton}" MinWidth="145"
                             Margin="0,7,0,0" Click="CarRelatedImport_Click"/>

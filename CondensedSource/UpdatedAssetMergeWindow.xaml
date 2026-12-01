@@ -1,0 +1,69 @@
+<Window x:Class="FH6LocalCryptoTool.UpdatedAssetMergeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Merge updated" Width="1000" Height="650" MinWidth="760" MinHeight="520"
+        WindowStartupLocation="CenterOwner" Background="#FF242427" Foreground="#FFF4F4F6">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#FFF4F4F6"/>
+            <Setter Property="Background" Value="#FF333337"/>
+            <Setter Property="BorderBrush" Value="#FFE8175D"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Foreground" Value="#FFE8175D"/>
+            <Setter Property="Background" Value="#FF333337"/>
+            <Setter Property="Padding" Value="8,7"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Foreground" Value="#FFF4F4F6"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+        <Style x:Key="PreviewValue" TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="MERGE UPDATED" FontSize="20" FontWeight="Bold" Foreground="#FFE8175D"/>
+            <TextBlock x:Name="SourcesText" Margin="0,10,0,8" TextWrapping="Wrap" Foreground="#FFBFC0C6"/>
+            <TextBlock x:Name="SummaryText" FontWeight="SemiBold" Foreground="#FFE8175D" Margin="0,0,0,8"/>
+            <TextBlock Text="The output starts from the clean update and adds your custom entries. Review shared entries below. Check Keep modded for values you want to carry over."
+                       TextWrapping="Wrap" Margin="0,0,0,8"/>
+        </StackPanel>
+        <WrapPanel Grid.Row="1" Margin="0,2,0,8">
+            <Button Content="Old clean reference (optional)…" Click="Reference_Click"/>
+            <Button Content="Clear reference" Click="ClearReference_Click"/>
+            <Button Content="Keep modded for selected" Click="KeepModded_Click"/>
+            <Button Content="Use updated for selected" Click="UseUpdated_Click"/>
+        </WrapPanel>
+        <TextBlock Grid.Row="2" x:Name="ReferenceText" TextWrapping="Wrap" Foreground="#FFBFC0C6" Margin="0,0,0,10"/>
+        <DataGrid Grid.Row="3" x:Name="ConflictsGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                  SelectionMode="Extended" SelectionUnit="FullRow" Background="#FF1F1F22" RowBackground="#FF242427"
+                  AlternatingRowBackground="#FF29292C" Foreground="#FFF4F4F6" BorderBrush="#FF45454A" GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#FF3C3C40" HeadersVisibility="Column" EnableRowVirtualization="True">
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="Keep modded" Binding="{Binding KeepModded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="105"/>
+                <DataGridTextColumn Header="Entry / field" Binding="{Binding Name}" Width="2*" IsReadOnly="True" ElementStyle="{StaticResource PreviewValue}"/>
+                <DataGridTextColumn Header="Updated" Binding="{Binding Updated}" Width="*" IsReadOnly="True" ElementStyle="{StaticResource PreviewValue}"/>
+                <DataGridTextColumn Header="Modded" Binding="{Binding Modded}" Width="*" IsReadOnly="True" ElementStyle="{StaticResource PreviewValue}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Grid Grid.Row="4" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Text="Creates a separate file in the clean update's format and encryption." TextWrapping="Wrap" VerticalAlignment="Center"
+                       Foreground="#FFBFC0C6" Margin="0,0,14,0"/>
+            <Button Grid.Column="1" Content="Cancel" IsCancel="True"/>
+            <Button Grid.Column="2" Content="Create merged file" Click="Merge_Click" Margin="0"/>
+        </Grid>
+    </Grid>
+</Window>

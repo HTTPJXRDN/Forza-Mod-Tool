@@ -1,13 +1,9 @@
 #if PROFILE_UNLOCK_TESTING
 namespace FH6LocalCryptoTool;
 
-// Installed FH6 ObjectModelGame.zip, inspected 2026-10-14. All 554 QuickChatData
-// definitions passed strict BXML round trips and exact QuickChatDataMap coverage.
-// Only 65 visible RequiresUnlock=true / SpecialId=None reward phrases belong here;
-// ordinary free phrases and hidden/context/invite messages must not be granted.
-// The 33 protected entries are the exact phrase rewards referenced by the 38
-// CollectionCategoryProgress threads' objectives, independently cross-checked
-// against their localized "Unlock from the Collection Journal." lock messages.
+// 65 visible unlockable phrases; Journal dependencies retained.
+// Generated from validated ObjectModelGame.zip definitions and English STR tables,
+// inspected 2026-12-01. Inventory identities come from the game's object manifest.
 internal static class ForzaLinkPhraseCatalog
 {
     internal static IReadOnlyList<ForzaLinkPhraseUnlockState.Phrase> Items { get; } = Array.AsReadOnly(new ForzaLinkPhraseUnlockState.Phrase[]
@@ -15,12 +11,12 @@ internal static class ForzaLinkPhraseCatalog
         new(0x085BFCB293A53FD2UL, "Evasive maneuvres", false),
         new(0x08BC632CD2EABC71UL, "Gotta Smash Em All!", true),
         new(0x0F24DD35D1C45223UL, "Welcome to Japan!", false),
-        new(0x10EA7C24CA5BA75CUL, "Better… stronger… faster!", true),
+        new(0x10EA7C24CA5BA75CUL, "Better\u2026 stronger\u2026 faster!", true),
         new(0x116DFDB7834E1763UL, "HO HO HO!", false),
         new(0x12F4727212F77CC3UL, "You're a MONSTER!", false),
-        new(0x14F3272DC45D38E8UL, "Dude where’s my car?", false),
+        new(0x14F3272DC45D38E8UL, "Dude where\u2019s my car?", false),
         new(0x180547FCA7C58858UL, "I choose my own adventures", false),
-        new(0x2505FE232BDFD647UL, "Yup… that's dirt all right", true),
+        new(0x2505FE232BDFD647UL, "Yup\u2026 that's dirt all right", true),
         new(0x257C48536A89D186UL, "Smile! You're on camera!", false),
         new(0x258BD90A0F77F192UL, "Never taken a shortcut before?", true),
         new(0x2636FB58734A188EUL, "Bonus board!", true),
@@ -50,7 +46,7 @@ internal static class ForzaLinkPhraseCatalog
         new(0x87CD12B8C67F0599UL, "Brakes? What're those?", false),
         new(0x8CD60651AAEEE027UL, "Are you not entertained?", false),
         new(0x8E28E9ADCC4EA602UL, "Relax, you're doing fine!", false),
-        new(0x9005D2CA76DB4FD9UL, "I’m a sneaky snaaaaaaaaaake", false),
+        new(0x9005D2CA76DB4FD9UL, "I\u2019m a sneaky snaaaaaaaaaake", false),
         new(0x93D275AA3C99C29AUL, "Well I refuse to lose.", false),
         new(0x94CC640EB5CC1923UL, "Boop!", true),
         new(0x9BC9F273BD90C370UL, "Look out!", true),
@@ -72,7 +68,7 @@ internal static class ForzaLinkPhraseCatalog
         new(0xDE7708CA1E433DDCUL, "Their vision is based on movement", false),
         new(0xE43F893340FFC8CBUL, "Choo Choo!", false),
         new(0xE500E2303248F3B9UL, "I cannot be outraced", true),
-        new(0xE7B217B7A6CF81E4UL, "Oooh… shiny!", false),
+        new(0xE7B217B7A6CF81E4UL, "Oooh\u2026 shiny!", false),
         new(0xEC92F09A7B76328CUL, "G.O.A.T.", true),
         new(0xF0B3AABC8191104FUL, "C-C-C-C-Combo Breaker!", true),
         new(0xF3ACD08B937B221AUL, "Trick or Treat?", false),

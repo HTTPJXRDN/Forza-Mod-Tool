@@ -695,6 +695,21 @@ static class CarDisplayNames
         ["WUL_HongguangS_20"] = new(3548, "Wuling Sunshine S", "Wuling"),
         ["WUL_MiniEV_22"] = new(3789, "Wuling Hongguang Mini EV", "Wuling"),
         ["ZEN_TSRS_19"] = new(3212, "Zenvo TSR-S", "Zenvo"),
+        // FH6 build 2067582974, verified against its native English tables.
+        ["FOR_SVTRaptor_12"] = new(1460, "Ford F-150 SVT Raptor", "Ford"),
+        ["TOY_HiluxArctic_14"] = new(2656, "Toyota Hilux Arctic Trucks AT38", "Toyota"),
+        ["LR_RangeRover_70"] = new(2985, "Land Rover Range Rover", "Land Rover"),
+        ["POR_65_911Desert_85"] = new(3188, "Porsche #65 Rothsport Racing 911 'Desert Flyer'", "Porsche"),
+        ["REN_4L_68"] = new(3261, "Renault 4L Export", "Renault"),
+        ["SUB_Outback_24"] = new(3898, "Subaru Outback Wilderness", "Subaru"),
+        ["LEX_GX550_24"] = new(4071, "Lexus GX 550 Overtrail", "Lexus"),
+        ["NIS_Skyline400R_96"] = new(4120, "Nissan NISMO 400R", "Nissan"),
+        ["DAT_Baby_65"] = new(4189, "Datsun Baby", "Datsun"),
+        ["DAT_46_1600WTA_71"] = new(4274, "Datsun #46 V-Sport 1600 WTAC", "Datsun"),
+        ["MAZ_RX7Drift_86"] = new(4301, "Mazda TRMNL Racing RX-7", "Mazda"),
+        ["MAZ_RX7Drift_93"] = new(4302, "Mazda TRMNL Racing RX-7", "Mazda"),
+        ["TOY_4RunnerTRDPro_25"] = new(4309, "Toyota 4Runner TRD Pro", "Toyota"),
+        ["SUB_ForesterSTI_05"] = new(4327, "Subaru Forester STi Version", "Subaru"),
     };
 
     public static string? Name(string media) =>

@@ -1,6 +1,8 @@
 #if PROFILE_UNLOCK_TESTING
 using System.Globalization;
 using System.IO;
+using System.IO.Compression;
+using System.Text.Json;
 using System.Xml.Linq;
 using static FH6LocalCryptoTool.ObjectModelSource;
 
@@ -9,6 +11,20 @@ namespace FH6LocalCryptoTool;
 /// <summary>Definition-backed, scoring Festival Playlist activities. No reward grants.</summary>
 internal static class PlaylistActivityCatalog
 {
+    static readonly Lazy<Series[]> ReferenceData = new(() =>
+    {
+        using var input = typeof(PlaylistActivityCatalog).Assembly.GetManifestResourceStream("FH6LocalCryptoTool.Playlists.2067582974.json.gz")
+            ?? throw new InvalidDataException("Playlist reference is missing.");
+        using var gzip = new GZipStream(input, CompressionMode.Decompress);
+        var series = JsonSerializer.Deserialize<Series[]>(gzip) ?? throw new InvalidDataException("Playlist reference is invalid.");
+        if (series.Length != 9 || !series.Select(s => s.Id).Order().SequenceEqual(Enumerable.Range(1, 9).Select(i => (uint)i))
+            || series.Any(s => s.Seasons.Length != 4 || s.Maximum <= 0
+                || !s.Seasons.Select(season => season.Index).Order().SequenceEqual(new uint[] { 0, 1, 2, 3 })))
+            throw new InvalidDataException("Playlist reference coverage changed.");
+        return series;
+    });
+    internal static Series[] Reference => ReferenceData.Value;
+
     internal sealed record Activity(uint Type, ulong Id, int Stages, int Points);
     internal sealed record Season(uint Index, Activity[] Activities)
     {

@@ -1,4 +1,4 @@
-# Forza Mod Tool — 1.3.0.7
+# Forza Mod Tool — 1.3.1.0
 
 Edit supported files from **FH2, FH5, FH6 and Forza Motorsport (FM8)**. Profile Editor and Garage Viewer support FH6 and FH2/Azimuth saves. Save Swap is FH6-only; FH5 saves can be decrypted in Crypto.
 
@@ -9,7 +9,7 @@ Edit supported files from **FH2, FH5, FH6 and Forza Motorsport (FM8)**. Profile 
 | FH6 | Open SLT directly, or decrypt to SQLite | Yes | Yes |
 | FM8 | Decrypt in Crypto, edit SQLite, then re-encrypt | No | No |
 
-**New in 1.3.0:** FH2/FH5 support, FH2 save editing, track widths and size labels in mm per side, stock engine names, car buckets, expanded stock restore, stock thumbnails, a DB Browser scratch pad and editable **?** help. See [CHANGELOG.md](CHANGELOG.md) for the full list.
+**New in 1.3.1.0:** the latest 705-car FH6 stock database, refreshed Profile Editor content and optional update merging for modified manifests, animation configs and native string tables. See [CHANGELOG.md](CHANGELOG.md) for the full list.
 
 ## Table of contents
 
@@ -26,7 +26,7 @@ Edit supported files from **FH2, FH5, FH6 and Forza Motorsport (FM8)**. Profile 
   - [Animation Swap](#animation-swap-change-animations)
   - [Save Swap](#save-swap-use-another-saves-progress)
   - [Crypto](#crypto-convert-or-merge-files)
-  - [Merge an updated DB with your modded DB](#merge-updated-db-keep-your-mods-after-a-game-update)
+  - [Merge an updated DB with your modded DB](#merge-updated-keep-your-mods-after-a-game-update)
   - [DB Browser](#db-browser-manual-database-editing)
 - [Install an edited save](#install-an-edited-save)
 - [Motorsport differences](#motorsport-the-important-differences)
@@ -147,7 +147,7 @@ Test with a fresh Autoshow copy of the edited car. An old garage instance can re
 
 Driver XP retention was tested after earning XP and restarting. Online XP editing shows its own level and linked Driver XP previews; Online XP persistence remains unconfirmed. **Complete playlist** completes the selected series, its seasons and activities, and updates Playlist History points while leaving rewards unclaimed. Older series can be completed even without saved progress, using matching game data.
 
-If Playlist completion is unavailable, click **Choose game data…** beside it and select `<FH6>\media\ObjectModelGame.zip`. The tool remembers this location.
+If Playlist completion is unavailable, click **Choose game data…** beside it and select `<FH6>\media\ObjectModelGame.zip`. The tool remembers this location. Series 1–9 and the current wardrobe, horns, emotes, badges and Journal definitions are bundled from the 2026-12-01 game data. A series without a saved version cache must first be initialized by opening Playlist in the updated game and letting it save.
 
 Journal completion also updates supported race, PR stunt, job and world progress. Better personal bests are kept. Linked horns and phrases complete their required Journal progress. To discover regions, complete all ten region rows together. The [Collection Journal guide](docs/ADVANCED_GUIDE.md#collection-journal) covers result values and limits.
 
@@ -202,23 +202,33 @@ Do not reverse donor and target. Save Swap does not grant DLC ownership or guara
 - **ZIP rebuild:** only use supported round-trip workspaces. Keep their original/template metadata; do not add/remove entries. Track/CMS extractions are not normal rebuildable ZIPs.
 - **Share cars:** put a full modified GameDB in the top area → **Export Car Related DB** → select cars. To import, put the receiving full GameDB on top, the car donor in the lower merge area, then **Import car DB**. A car donor is not a complete GameDB to install.
 - **Profile saves:** Decrypt writes the complete `.decrypted` profile, without extracting a SQLite file. FH6 can re-encrypt it with its original profile template. FH5 is decrypt-only; viewing, editing and Save Swap are disabled.
-- **After a game update:** use **Merge updated DB** to keep your mods with the new game content. Follow the steps below.
+- **After a game update:** use **Merge updated** to keep your mods with the new game content. Follow the steps below.
 
 Leave **Drop & rebuild** off unless you intend to replace the donor cars' existing mods. General table/row merging is advanced; follow the [detailed merge guide](docs/ADVANCED_GUIDE.md#merge-another-database).
 
-### Merge updated DB: keep your mods after a game update
+### Merge updated: keep your mods after a game update
 
-**The merge updates the DB only.** Refresh any `stringtables`, `zipmanifest.xml` and `cars\AnimResourceConfig.txt` overrides in `MediaPC` using the new game files, keeping your custom entries. Older overrides can hide new car names, thumbnails and other content.
+**Optional, for modified overrides:** if you have your own `zipmanifest.xml`, `cars\AnimResourceConfig.txt` or native `.str` string tables in `MediaPC`, use **Merge updated** on each override with its matching new clean file from `media`. Older overrides can hide new car names, thumbnails and other content. Original game files are updated by the game normally.
 
 Close the game and back up your modded GameDB first.
 
-1. In **Crypto**, drop the **new clean** `<FH6>\media\stripped\gamedbRC.slt` into the **top** drop zone. Drop your **current modded** `<FH6>\MediaPC\stripped\gamedbRC.slt` into the lower **Optional** drop zone. Click **Merge updated DB**.
+1. In **Crypto**, drop the **new clean** `<FH6>\media\stripped\gamedbRC.slt` into the **top** drop zone. Drop your **current modded** `<FH6>\MediaPC\stripped\gamedbRC.slt` into the lower **Optional** drop zone. Click **Merge updated**.
 2. Review the preview, then click **Create updated DB**. If asked for a clean reference, use an untouched full GameDB from the **same old version as your modded DB**.
 3. In `MediaPC\stripped`, rename your old modded file to `gamedbRC.slt.bak` (keep any existing backup; use a different backup name if needed). Copy the new `.updatedmerge.<timestamp>.slt` from the output folder into `MediaPC\stripped` and rename that copy to **gamedbRC.slt**. Launch the game and check your mods and the new content.
 
 The same merge actions support FH2, FH5, FH6 and FM8 DBs; use two DBs from the same game. Unchanged old tables absent from an update are skipped and reported; edited missing tables or incompatible layouts still stop the update merge.
 
 The result saves beside the top input unless you choose an **Output folder**. Do not replace the clean original in `media\stripped`. See the [three-step guide with photos](docs/ADVANCED_GUIDE.md#merge-after-a-game-update) for examples.
+
+### Merge updated assets
+
+**Optional: only needed if you use modified MediaPC overrides** for `zipmanifest.xml`, `cars\AnimResourceConfig.txt` or native `.str` string tables.
+
+Put the clean updated `zipmanifest.xml`, `AnimResourceConfig.txt` or native `.str` on top, with your modded copy below, then click **Merge updated**. For string tables, extract the native `.str` from the game's language ZIP first and use the same table and language for both inputs. No JSON conversion is needed.
+
+Custom additions and extra old entries are retained. ZIP directory offsets, sizes and entry counts are refreshed automatically from the new clean manifest. Shared text/settings differences default to the updated value; check **Keep modded** for the values you want to carry over. If you have the old clean version, **Old clean reference (optional)…** identifies your existing edits and deliberate deletions automatically. Review conflicts, then **Create merged file**.
+
+The new file keeps the top input's format and encryption. Back up your override and install a copy under its original filename. See the [asset merge guide](docs/ADVANCED_GUIDE.md#merge-updated-assets) for details.
 
 ### DB Browser: manual database editing
 

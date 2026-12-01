@@ -10,8 +10,8 @@
     <Product>Forza Mod Tool</Product>
     <Title>Forza Mod Tool</Title>
     <Description>Database, car, animation and save tools for supported Forza games.</Description>
-    <Version>1.3.0.7</Version>
-    <FileVersion>1.3.0.7</FileVersion>
+    <Version>1.3.1.0</Version>
+    <FileVersion>1.3.1.0</FileVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\ICO\dbtool_icon.ico</ApplicationIcon>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
@@ -47,6 +47,7 @@
     <EmbeddedResource Include="AnimationSwap\stock_baseline.json" />
     <EmbeddedResource Include="Assets\Reference\TrackLabels\*.str.gz" LogicalName="FH6LocalCryptoTool.TrackLabels.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Assets\Reference\Thumbnails\*.map.gz" LogicalName="FH6LocalCryptoTool.Thumbnails.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\Reference\Playlists.2067582974.json.gz" LogicalName="FH6LocalCryptoTool.Playlists.2067582974.json.gz" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Help\*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />

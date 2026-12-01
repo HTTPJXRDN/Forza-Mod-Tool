@@ -101,12 +101,12 @@ public sealed class GarageCarCatalog : IDisposable
         try {
             // Version stamps are opaque IDs, not sortable release numbers. Explicitly
             // designate the newest verified clean FH6 catalog, retaining older baselines.
-            string resource = game == ForzaGame.Horizon2 ? "FH6LocalCryptoTool.gamedbRC.stock.fh2-2067577858.sqlite.gz" : "FH6LocalCryptoTool.gamedbRC.stock.fh6-n120540163.sqlite.gz";
+            string resource = game == ForzaGame.Horizon2 ? "FH6LocalCryptoTool.gamedbRC.stock.fh2-2067577858.sqlite.gz" : "FH6LocalCryptoTool.gamedbRC.stock.fh6-2067582974.sqlite.gz";
             using var input = Assembly.GetExecutingAssembly().GetManifestResourceStream(resource)
                 ?? throw new InvalidDataException("The embedded car catalog is missing.");
             using var gzip = new GZipStream(input, CompressionMode.Decompress);
             using (var output = new FileStream(path, FileMode.CreateNew)) gzip.CopyTo(output);
-            return new(path, game == ForzaGame.Horizon2 ? "Embedded FH2 catalog (354 models)" : "Embedded FH6 catalog (691 models; build -120540163)", game);
+            return new(path, game == ForzaGame.Horizon2 ? "Embedded FH2 catalog (354 models)" : "Embedded FH6 catalog (705 models; build 2067582974)", game);
         } catch { Cleanup(path); throw; }
     }
 

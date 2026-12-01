@@ -35,7 +35,7 @@ internal static class CollectionJournalCarPolicy
         string path = Path.Combine(TempWorkspace.Root, $"forza_journal_dlc_{Environment.ProcessId}_{Guid.NewGuid():N}.sqlite");
         try
         {
-            using (var input = Assembly.GetExecutingAssembly().GetManifestResourceStream("FH6LocalCryptoTool.gamedbRC.stock.661353983.sqlite.gz")
+            using (var input = Assembly.GetExecutingAssembly().GetManifestResourceStream("FH6LocalCryptoTool.gamedbRC.stock.fh6-2067582974.sqlite.gz")
                 ?? throw new InvalidDataException("The reference FH6 DLC mappings are missing."))
             using (var gzip = new GZipStream(input, CompressionMode.Decompress))
             using (var output = new FileStream(path, FileMode.CreateNew)) gzip.CopyTo(output);

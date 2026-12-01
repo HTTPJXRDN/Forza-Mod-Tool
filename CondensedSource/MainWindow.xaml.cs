@@ -518,12 +518,12 @@ public partial class MainWindow : Window
         if (!UpdateMergeBtn.IsEnabled) return;
         if (_pendingOverlay is null)
         {
-            Log("Drop your old modded GameDB onto the merge zone first.");
-            Status("No modded DB staged.");
+            Log("Drop your old modded DB, manifest, animation config or .str file into the bottom merge zone.");
+            Status("No modded file staged.");
             return;
         }
         MergeBtn.IsEnabled = UpdateMergeBtn.IsEnabled = CarRelatedImportBtn.IsEnabled = false;
-        try { await GameUpdateMergeFlow(_pendingOverlay); }
+        try { await MergeUpdatedFlow(_pendingOverlay); }
         catch (Exception ex) { Fail(ex, _pendingOverlay); }
         finally { MergeBtn.IsEnabled = UpdateMergeBtn.IsEnabled = CarRelatedImportBtn.IsEnabled = true; }
     }

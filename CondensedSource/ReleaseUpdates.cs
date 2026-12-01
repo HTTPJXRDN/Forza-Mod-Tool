@@ -47,13 +47,16 @@ internal static class ReleaseUpdates
             throw new InvalidDataException("GitHub did not return a supported published release version.");
         var version = Display(latest!);
         ReleaseUpdateAsset? package = null;
+        string primaryName = "FH6LocalModTool_v" + version + ".zip";
+        string legacyName = "FH6LocalModTool_v" + latest!.ToString(latest.Revision > 0 ? 4 : 3) + ".zip";
+        var packages = new Dictionary<string, ReleaseUpdateAsset>(StringComparer.Ordinal);
         if (release.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
         {
             foreach (var asset in assets.EnumerateArray())
             {
                 if (!asset.TryGetProperty("name", out var name) || name.ValueKind != JsonValueKind.String ||
-                    name.GetString() != "FH6LocalModTool_v" + version + ".zip") continue;
-                if (package != null) throw new InvalidDataException("The release contains duplicate app packages.");
+                    name.GetString() is not { } assetName || assetName != primaryName && assetName != legacyName) continue;
+                if (packages.ContainsKey(assetName)) throw new InvalidDataException("The release contains duplicate app packages.");
                 if (!asset.TryGetProperty("size", out var size) || !size.TryGetInt64(out long bytes) || bytes is < 1 or > 536_870_912 ||
                     !asset.TryGetProperty("digest", out var digest) || digest.ValueKind != JsonValueKind.String ||
                     !Regex.IsMatch(digest.GetString() ?? "", @"^sha256:[0-9a-fA-F]{64}$") ||
@@ -62,9 +65,12 @@ internal static class ReleaseUpdates
                     !uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase) || !uri.IsDefaultPort || uri.UserInfo.Length != 0 ||
                     !uri.AbsolutePath.StartsWith("/HTTPJXRDN/Forza-Mod-Tool/releases/download/", StringComparison.OrdinalIgnoreCase) ||
                     Path.GetFileName(uri.AbsolutePath) != name.GetString()) continue;
-                package = new(name.GetString()!, uri, bytes, digest.GetString()![7..].ToUpperInvariant());
+                packages.Add(assetName, new(assetName, uri, bytes, digest.GetString()![7..].ToUpperInvariant()));
             }
         }
+        package = packages.GetValueOrDefault(primaryName) ?? packages.GetValueOrDefault(legacyName);
+        if (packages.Values.Any(p => package != null && (p.Size != package.Size || p.Sha256 != package.Sha256)))
+            throw new InvalidDataException("The release contains conflicting app package aliases.");
         return new(latest! > Normalize(installed), version, package);
     }
 
@@ -80,5 +86,5 @@ internal static class ReleaseUpdates
     }
 
     static Version Normalize(Version version) => new(version.Major, version.Minor, Math.Max(0, version.Build), Math.Max(0, version.Revision));
-    static string Display(Version version) => version.ToString(version.Revision > 0 ? 4 : 3);
+    static string Display(Version version) => version.ToString(4);
 }

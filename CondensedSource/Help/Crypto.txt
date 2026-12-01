@@ -18,10 +18,11 @@ File types
 
 Merging
 - Put the receiving DB on top and the donor below, then Merge. Review conflicts before saving.
-- For Merge updated DB, put the NEW clean DB on top and OLD modded DB below. Choose the old version's clean DB if asked.
-- Merge updated DB carries over the FH6 water/methanol add-on. If the mod and update added the same ID, the new game row wins.
+- For Merge updated, put the NEW clean file on top and OLD modded file below.
+- GameDB merges use the old version's clean reference; choose it if asked. The FH6 water/methanol and quad-turbo add-ons are supported. If the mod and update added the same ID, the new game row wins.
 - Both DBs must be from the same game.
-- After Merge updated DB, update any stringtables and zipmanifest.xml overrides in MediaPC using the new game files. Also update MediaPC\cars\AnimResourceConfig.txt if you have an override. Keep your custom entries. The DB merge does not update these files.
+- Optional, only if you use modified MediaPC overrides: after a DB update merge, separately merge your zipmanifest.xml, cars\AnimResourceConfig.txt and native .str string tables. Use the matching clean media file on top and your modded file below, then Merge updated. Extract native .str files from the game's language ZIP first; use matching table names and languages.
+- Asset merges retain custom additions and extra old entries. Shared ZIP directory offsets, sizes and entry counts are refreshed automatically from the new clean manifest. Custom ZIP files are unchanged. Shared differences default to the update; check Keep modded to carry your values over. An optional Old clean reference identifies existing edits and deliberate deletions automatically. Review the preview, then Create merged file. The output keeps the top file's format/encryption; rename it to the original filename when installing.
 
 Sharing cars
 - Export Car Related DB saves the selected cars and their related DB records.
