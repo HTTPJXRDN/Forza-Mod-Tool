@@ -455,7 +455,7 @@ public partial class CarEditorView : UserControl
     void BestHandling_Click(object s, RoutedEventArgs e) => _ = RunForSelectedCars("apply enhanced handling", ApplyBestHandling);
     void RevertHandling_Click(object s, RoutedEventArgs e) => _ = RunForSelectedCars("revert enhanced handling", RevertHandling);
     void ApplyPower_Click(object s, RoutedEventArgs e) => ApplyPowerBuilder();
-    void RestoreCar_Click(object s, RoutedEventArgs e) => RestoreSelectedCar();
+    void RestoreCar_Click(object s, RoutedEventArgs e) => _ = RestoreSelectedCars();
 
     List<CarItem> SelectedCars()
     {
@@ -879,41 +879,39 @@ public partial class CarEditorView : UserControl
     bool ReferenceHasCar(long carId) => _stockReferenceAttached &&
         (ScalarL("SELECT COUNT(*) FROM stockref.Data_Car WHERE Id=?", carId) ?? 0) > 0;
 
-    void RestoreSelectedCar()
+    async Task RestoreSelectedCars()
     {
-        if (_conn == null || _car == null) { Log("pick a car first", "warn"); return; }
-        long carId = _car.Id;
+        if (_batchRunning || _conn == null) return;
+        var selected = SelectedCars();
+        if (selected.Count == 0) { Log("pick at least one car first", "warn"); return; }
         if (!_stockReferenceAttached)
         {
             Log("embedded stock reference is unavailable; reload the database to retry (see activity log)", "warn");
             return;
         }
-        if (!ReferenceHasCar(carId))
+        var targets = selected.Where(c => ReferenceHasCar(c.Id)).ToArray();
+        var skipped = selected.Where(c => !targets.Any(t => t.Id == c.Id)).ToArray();
+        if (targets.Length == 0)
         {
-            Log("this car is not present in the embedded stock database", "warn");
+            Log("none of the selected cars have matching embedded stock data", "warn");
             return;
         }
-
-        var answer = MessageBox.Show(
-            $"Restore {Naming.Friendly(_car.Media)} from the embedded clean stock database?\n\n" +
-            "Restore its identifiable car-owned records, including related tables edited in DB Browser?\n\n" +
-            "Added swap links are removed, but donor engines are not reset. Engine names and records used by other cars are preserved. " +
-            "Shared changes will be reported as skipped. Export to keep the restored working copy.",
-            "Restore selected car", MessageBoxButton.YesNo, MessageBoxImage.Warning);
-        if (answer != MessageBoxResult.Yes) return;
-
-        RestoreCarFromReference(carId, _car.Media);
-    }
-
-    void RestoreCarFromReference(long carId, string media)
-    {
+        var window = Window.GetWindow(this);
+        var confirm = BatchEditConfirmWindow.StockRestore(selected.Count, targets.Length);
+        confirm.Owner = window;
+        if (confirm.ShowDialog() != true) return;
+        bool wasEnabled = IsEnabled;
+        bool windowWasEnabled = window?.IsEnabled ?? true;
+        var timer = Stopwatch.StartNew();
+        _batchRunning = true;
+        IsEnabled = false;
+        if (window != null) window.IsEnabled = false;
+        IProgress<string> progress = new Progress<string>(message => { if (_batchRunning) Status.Text = message; });
         try
         {
-            if (_conn == null || !_stockReferenceAttached || !ReferenceHasCar(carId))
-                throw new InvalidOperationException("A matching embedded stock reference is required.");
-            var result = CarStockRestore.Restore(_conn, carId);
-
-            _handlingSnapshots.Remove(carId);
+            Status.Text = $"Restoring {targets.Length:n0} selected cars from embedded stock…";
+            var result = await Task.Run(() => CarStockRestore.RestoreMany(_conn, targets.Select(c => c.Id), progress.Report));
+            foreach (var car in targets) _handlingSnapshots.Remove(car.Id);
             var loadedBaseCosts = _loadedBaseCosts;
             IndexDb();
             _loadedBaseCosts = loadedBaseCosts;
@@ -924,13 +922,24 @@ public partial class CarEditorView : UserControl
             ClearPowerBuilder();
             AddBodyKitBtn.IsEnabled = RemoveBodyKitBtn.IsEnabled = RestoreCarBtn.IsEnabled = ApplyPowerBtn.IsEnabled = false;
             RenderCars();
-            Log($"restored {media}: {result.ChangedGroups} record group(s) in {result.Tables} table(s); engine names and donor engines preserved", "ok");
+            Status.Text = $"Restored {targets.Length:n0} cars · {skipped.Length:n0} skipped · Export to keep the working copy";
+            Log($"restored {targets.Length:n0} selected car(s): {result.ChangedGroups:n0} record group(s) in {result.Tables:n0} table(s), {timer.Elapsed.TotalSeconds:0.0}s; engine names and non-stock donor engines preserved", "ok");
+            if (skipped.Length > 0)
+                Log($"skipped {skipped.Length:n0} car(s) without matching stock data: " + string.Join(", ", skipped.Take(20).Select(c => c.Media)) + (skipped.Length > 20 ? ", …" : ""), "warn");
             if (result.SharedTables.Count > 0)
                 Log("shared changes kept in: " + string.Join(", ", result.SharedTables), "warn");
         }
         catch (Exception ex)
         {
+            Status.Text = "Stock restore failed; check the activity log";
             Log("car restore failed: " + ex.Message, "err");
+        }
+        finally
+        {
+            _batchRunning = false;
+            IsEnabled = wasEnabled;
+            if (window != null) window.IsEnabled = windowWasEnabled;
+            timer.Stop();
         }
     }
 
@@ -1433,16 +1442,15 @@ public partial class CarEditorView : UserControl
         AddBodyKitBtn.IsEnabled = RemoveBodyKitBtn.IsEnabled = false;
         BodyTargets.IsEnabled = !batch;
         ShowSingleCarFitmentAddButtons(!batch);
-        bool canRestore = !batch && ReferenceHasCar(c.Id);
+        bool canRestore = _stockReferenceAttached && selected.Any(item => ReferenceHasCar(item.Id));
         RestoreCarBtn.IsEnabled = canRestore;
+        RestoreCarBtn.Content = batch ? "↺  Restore selected cars from embedded stock DB" : "↺  Restore selected car from embedded stock DB";
         BtnResetFitment.Content = _stockReferenceAttached && selected.All(item => ReferenceHasCar(item.Id))
             ? "↺  Reset fitment to stock" : "↺  Reset fitment to loaded DB";
-        RestoreCarBtn.ToolTip = batch
-            ? "Restore is disabled in batch mode because restoring a whole car also replaces its bodykit rows."
-            : canRestore
-            ? $"Replace {(batch ? "these cars'" : "this car's")} editable rows with embedded stock rows. Shared engine and motor upgrades may affect other cars using the same IDs."
+        RestoreCarBtn.ToolTip = canRestore
+            ? "Restore the selected cars' own records and factory bodykits. Ctrl+A in the car list selects all visible cars. Models without matching stock are skipped; records used by unselected cars are preserved."
             : _stockReferenceAttached
-                ? "This car is not in the embedded stock database, so there are no stock rows to restore."
+                ? "The selected cars are not in the embedded stock database, so there are no matching stock rows to restore."
                 : "The embedded stock reference is unavailable. Check the activity log, then reload the database to retry.";
         ShowCarInfo(); RenderEngines();
         ShowCarBucket();

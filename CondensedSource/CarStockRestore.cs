@@ -60,16 +60,26 @@ internal static class CarStockRestore
     static bool Number(object value, out long id) => long.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), NumberStyles.Integer, CultureInfo.InvariantCulture, out id);
 
     internal static Result Restore(SqliteConnection db, long carId)
+        => RestoreMany(db, new[] { carId });
+
+    internal static Result RestoreMany(SqliteConnection db, IEnumerable<long> carIds, Action<string>? progress = null)
     {
-        if (carId <= 0) throw new InvalidOperationException("Select a real car to restore.");
+        var selected = carIds.ToHashSet();
+        if (selected.Count == 0 || selected.Any(id => id <= 0)) throw new InvalidOperationException("Select real cars to restore.");
         Execute(db, "SAVEPOINT restore_owned_car");
         try
         {
-            var graph = new Graph(db, carId);
+            progress?.Invoke($"Checking ownership for {selected.Count:n0} cars…");
+            var graph = new Graph(db, selected);
             var changes = graph.Plan();
             string schema = SchemaFingerprint(db);
             var foreignKeys = ForeignKeys(db);
-            foreach (var change in changes) Apply(db, change);
+            for (int i = 0; i < changes.Count; i++)
+            {
+                if (i % 1000 == 0) progress?.Invoke($"Restoring records: {i:n0}/{changes.Count:n0} groups…");
+                Apply(db, changes[i]);
+            }
+            progress?.Invoke("Verifying restored records and database integrity…");
             graph.Verify(ReadRows(db, "main"), changes);
             if (schema != SchemaFingerprint(db)) throw new InvalidDataException("Restore changed the database schema.");
             foreach (var pair in ForeignKeys(db))
@@ -101,20 +111,22 @@ internal static class CarStockRestore
         readonly HashSet<long> originalEngines = [], originalMotors = [];
         readonly Dictionary<string, Dictionary<string, List<Node>>> indices = new(StringComparer.Ordinal);
         readonly Dictionary<string, List<Node>> tablesOfNodes = new(StringComparer.OrdinalIgnoreCase);
-        readonly long carId;
+        readonly HashSet<long> carIds;
         readonly List<Relation> relations = [];
         readonly List<Relation> foreignRelations = [];
 
-        internal Graph(SqliteConnection db, long id)
+        internal Graph(SqliteConnection db, HashSet<long> ids)
         {
-            carId = id;
+            carIds = ids;
             var current = ReadRows(db, "main"); var stock = ReadRows(db, "stockref");
             currentTables = current.Tables; stockTables = stock.Tables;
-            if (!stock.Rows.Any(r => Is(r.Table.Name, "Data_Car") && Number(r.Get("Id"), out long value) && value == id))
-                throw new InvalidOperationException("The selected car is not in the matching stock reference.");
+            var stockIds = stock.Rows.Where(r => Is(r.Table.Name, "Data_Car") && Number(r.Get("Id"), out _))
+                .Select(r => Convert.ToInt64(r.Get("Id"), CultureInfo.InvariantCulture)).ToHashSet();
+            if (!ids.IsSubsetOf(stockIds))
+                throw new InvalidOperationException("A selected car is not in the matching stock reference.");
             foreach (var row in stock.Rows)
             {
-                if (!Number(row.Get("Ordinal"), out long owner) || owner != id || !Number(row.Get("IsStock"), out long flag) || flag != 1) continue;
+                if (!Number(row.Get("Ordinal"), out long owner) || !carIds.Contains(owner) || !Number(row.Get("IsStock"), out long flag) || flag != 1) continue;
                 if (Is(row.Table.Name, "List_UpgradeEngine") && Number(row.Get("EngineID"), out long engine)) originalEngines.Add(engine);
                 if (Is(row.Table.Name, "List_UpgradeMotor") && Number(row.Get("MotorID"), out long motor)) originalMotors.Add(motor);
             }
@@ -167,7 +179,7 @@ internal static class CarStockRestore
             node.Direct = true;
             // Global/default rows (Ordinal 0) and invalid/unknown ownership are
             // protected too; a coincident numeric component ID is not ownership.
-            node.Owners |= Number(value, out long owner) && owner == carId ? 1 : 2;
+            node.Owners |= Number(value, out long owner) && carIds.Contains(owner) ? 1 : 2;
         }
 
         void ReadRelations(SqliteConnection db, string schema, Dictionary<string, Table> tables)

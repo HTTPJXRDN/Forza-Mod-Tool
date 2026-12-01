@@ -5,6 +5,20 @@ namespace FH6CarEditor;
 
 public partial class BatchEditConfirmWindow : Window
 {
+    internal static BatchEditConfirmWindow StockRestore(int selected, int restorable)
+    {
+        var window = new BatchEditConfirmWindow("restore from embedded stock DB", restorable);
+        window.Title = "Forza Mod Tool - Restore selected cars";
+        window.DialogSection.Text = "FORZA MOD TOOL  /  STOCK RESTORE";
+        window.DialogHeading.Text = "Restore selected cars from embedded stock?";
+        window.ActionText.Text = $"{selected:n0} selected · {restorable:n0} with matching stock data · {selected - restorable:n0} skipped";
+        window.DetailsPrimary.Text = "Restores identifiable car-owned records and factory bodykits. Added swap links and added bodykits for these cars are removed.";
+        window.DetailsSecondary.Text = "Engine names, non-stock donor engines and records used by unselected cars are preserved. Cars without matching embedded stock are skipped. Shared changes kept are listed in the log.";
+        window.DetailsWarning.Text = "The whole selection is restored together. A failed restore rolls back its changes. Export the restored working copy to keep it.";
+        window.ConfirmButton.Content = "Restore selected cars";
+        return window;
+    }
+
     public BatchEditConfirmWindow(string actionName, int carCount, bool powerSettings = false)
     {
         InitializeComponent();

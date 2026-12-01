@@ -476,11 +476,11 @@ If you modified several cars, remain in a completely unrelated car until fresh c
 
 Changes remain in the temporary working database until **Export SLT** or **Export DB** is used.
 
-The editor carries compressed, versioned stock GameDB references inside the application. It selects the reference matching the loaded database's `VersionInfo.database_version` on every load. This enables **Modified cars only** and **Restore selected car from embedded stock DB** without comparing against the wrong game build. Comparison and restoration are disabled for unknown or ambiguous versions; restoration is also disabled in batch mode and for cars absent from the matched reference.
+The editor carries compressed, versioned stock GameDB references inside the application. It selects the reference matching the loaded database's `VersionInfo.database_version` on every load. This enables **Modified cars only** and **Restore selected car from embedded stock DB** without comparing against the wrong game build. Comparison and restoration are disabled for unknown or ambiguous versions; cars absent from the matched reference are skipped during restore.
 
 Version 1.3.0 includes matching FH2 and FH5 stock references alongside the current and historical FH6 references. A reference must match both the game and build; the tool does not fall back to a different game. FM8 has no embedded stock reference.
 
-**Restore selected car from embedded stock DB** restores the selected car's identifiable own records, including fields edited in DB Browser. Added swap links are removed without resetting donor engines. Engine/motor names and records used by other cars are preserved; the log lists shared changes kept. Restore changes the DB, not installed car ZIPs or thumbnail files. It was tested in-game on two replaced car definitions.
+**Restore selected cars from embedded stock DB** restores the selection's identifiable own records and factory bodykits, including fields edited in DB Browser. Focus the car list and press **Ctrl+A** to select all visible cars; clear filters first for the full list. Cars without matching embedded stock data are skipped and reported. Added swap links are removed without resetting non-stock donor engines. Engine/motor names and records used by unselected cars are preserved; the log lists shared changes kept. The matched cars are processed as one selection after one confirmation; a failed restore rolls back the selection's changes. Restore changes the DB, not installed car ZIPs or thumbnail files. It was tested in-game on two replaced car definitions.
 
 **Car bucket** shows the category name and writes the matching ID when you click **Set bucket**. It supports the selected cars and returns to the stock mapping when the car is restored.
 

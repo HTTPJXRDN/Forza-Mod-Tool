@@ -735,7 +735,7 @@
                       IsEnabled="False" Padding="6,5" FontSize="10.5" Margin="4,0,0,0" Click="RevertPrices_Click"
                       ToolTip="Restore every BaseCost captured when this database was loaded."/>
             </Grid>
-            <Button x:Name="RestoreCarBtn" Content="↺  Restore selected car from embedded stock DB"
+            <Button x:Name="RestoreCarBtn" Content="↺  Restore selected cars from embedded stock DB"
                     Style="{StaticResource GhostButton}" IsEnabled="False" Padding="6,5" FontSize="10.5"
                     Margin="0,7,0,0" Click="RestoreCar_Click"
                     ToolTip="Restore identifiable car-owned records from matching embedded stock, including DB Browser edits. Removes added swap links; preserves engine names, donor engines and records used by other cars. Skipped shared changes are logged."/>

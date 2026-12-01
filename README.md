@@ -131,7 +131,7 @@ Without `MediaPC\stripped\stringtables`, Auto reads the stock tables in `media\s
 - **Car bucket:** choose the category name, then **Set bucket**.
 - **Reset fitment to stock:** restores factory fitment values and upgrade options from the matching embedded DB, keeping native part IDs. Removes added options and restores edited or missing factory rows. Rims affect the whole car; tire widths, profiles and track widths affect the selected body. Supports batches. Without an embedded baseline, the button restores values from the loaded DB.
 - **Engine names:** **Label stock engines** uses car name - engine name. Generic engines keep their names. Labels are shared by every car using that engine.
-- **Restore selected car:** restores the car's own DB records, including DB Browser edits. Added swap links are removed; engine names and shared parts stay intact. Check the log for shared items kept.
+- **Restore selected cars:** restores their own DB records and factory bodykits, including DB Browser edits. Focus the car list and press **Ctrl+A** to select all visible cars; clear filters first for the full list. Cars without matching embedded stock are skipped and reported. Added swap links are removed; engine names, non-stock donor engines and parts used by unselected cars are preserved. The matched selection restores together, with rollback on failure.
 - **Thumbnails:** Auto-find supports FH2/FH5/FH6, or choose a folder/ZIP. Sources are remembered per game. FM8 needs extracted supported images.
 - FH2 tire profile and track width remain visible but disabled; use the separate FH2 wheel mod. Added-widebody base tracks use metres.
 

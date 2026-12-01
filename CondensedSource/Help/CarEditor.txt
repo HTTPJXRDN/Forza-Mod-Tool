@@ -26,7 +26,7 @@ Other tools
 - FH2 steering angle affects the whole car. Uncheck the override and Apply to restore stock steering.
 - Car bucket: choose a name, then Set bucket.
 - Label stock engines uses car name - engine name. Names affect every car using that engine.
-- Restore selected car resets its own DB records, including DB Browser edits. Engine names and shared parts are kept; check the log for skipped items.
+- Restore selected cars resets their own DB records and factory bodykits, including DB Browser edits. Focus the car list and press Ctrl+A to select all visible cars; clear filters first for the full list. Cars without matching embedded stock are skipped and reported. Engine names, non-stock donor engines and parts used by unselected cars are kept. The matched selection restores together and rolls back if a restore fails.
 - Extreme power or handling values can raise PI to X999.
 - Auto-find, Folder and Archive choose stock previews. Sources are remembered per game.
 
